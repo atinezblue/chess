@@ -1,0 +1,74 @@
+CC0 1.0 samples via https://github.com/Mcamento8/open-game-sfx-index/blob/main/SOURCES.md
+Kenney (Impact Sounds, RPG Audio), artisticdude (RPG Sound Pack), TinyWorlds (Different Steps), Ogrebane (Battle Sound Effects).
+Trimmed, level matched, converted to mono. Water, drums and explosions synthesized for Ky Tran.
+
+impact-sounds/footstep_grass_000.ogg
+impact-sounds/footstep_grass_001.ogg
+impact-sounds/footstep_grass_002.ogg
+impact-sounds/footstep_grass_003.ogg
+impact-sounds/impactWood_medium_000.ogg
+impact-sounds/impactWood_medium_001.ogg
+impact-sounds/impactWood_medium_002.ogg
+impact-sounds/impactWood_medium_003.ogg
+impact-sounds/impactWood_heavy_000.ogg
+impact-sounds/impactWood_heavy_001.ogg
+impact-sounds/impactWood_heavy_002.ogg
+impact-sounds/impactWood_heavy_003.ogg
+impact-sounds/impactPlank_medium_000.ogg
+impact-sounds/impactPlank_medium_001.ogg
+impact-sounds/impactPlank_medium_002.ogg
+impact-sounds/impactPlank_medium_003.ogg
+impact-sounds/impactPlate_heavy_000.ogg
+impact-sounds/impactPlate_heavy_001.ogg
+impact-sounds/impactPlate_heavy_002.ogg
+impact-sounds/impactPlate_heavy_003.ogg
+impact-sounds/impactMetal_medium_000.ogg
+impact-sounds/impactMetal_medium_001.ogg
+impact-sounds/impactMetal_medium_002.ogg
+impact-sounds/impactMetal_medium_003.ogg
+impact-sounds/impactPlate_light_000.ogg
+impact-sounds/impactPlate_light_001.ogg
+impact-sounds/impactPlate_light_002.ogg
+impact-sounds/impactPlate_light_003.ogg
+impact-sounds/impactSoft_heavy_000.ogg
+impact-sounds/impactSoft_heavy_001.ogg
+impact-sounds/impactSoft_heavy_002.ogg
+impact-sounds/impactSoft_heavy_003.ogg
+impact-sounds/impactPunch_heavy_000.ogg
+impact-sounds/impactPunch_heavy_001.ogg
+impact-sounds/impactPunch_heavy_002.ogg
+impact-sounds/impactPunch_heavy_003.ogg
+impact-sounds/impactGeneric_light_000.ogg
+impact-sounds/impactGeneric_light_001.ogg
+impact-sounds/impactGeneric_light_002.ogg
+impact-sounds/impactGeneric_light_003.ogg
+rpg-audio/cloth1.ogg
+rpg-audio/cloth2.ogg
+rpg-audio/cloth3.ogg
+rpg-audio/creak1.ogg
+rpg-audio/creak2.ogg
+rpg-audio/creak3.ogg
+rpg-audio/knifeSlice.ogg
+rpg-audio/knifeSlice2.ogg
+rpg-audio/metalClick.ogg
+rpg-audio/metalLatch.ogg
+rpg-audio/metalPot1.ogg
+oga-battle/battle_sound_effects/Bow.wav
+oga-battle/battle_sound_effects/swish_2.wav
+oga-battle/battle_sound_effects/swish_3.wav
+oga-battle/battle_sound_effects/swish_4.wav
+oga-rpg-pack/RPG Sound Pack/battle/swing.wav
+oga-rpg-pack/RPG Sound Pack/battle/swing2.wav
+oga-rpg-pack/RPG Sound Pack/battle/swing3.wav
+oga-rpg-pack/RPG Sound Pack/inventory/chainmail1.wav
+oga-rpg-pack/RPG Sound Pack/inventory/chainmail2.wav
+oga-rpg-pack/RPG Sound Pack/inventory/armor-light.wav
+oga-rpg-pack/RPG Sound Pack/inventory/metal-ringing.wav
+oga-footsteps/gravel.ogg
+oga-footsteps/mud02.ogg
+oga-footsteps/leaves01.ogg
+oga-footsteps/leaves02.ogg
+oga-rpg-pack/RPG Sound Pack/battle/sword-unsheathe2.wav
+oga-rpg-pack/RPG Sound Pack/battle/sword-unsheathe4.wav
+
+victory.mp3 — Original synthesized crowd chant for Kỳ Trận. 96 layered formant voices and stereo reflections, no recorded samples.

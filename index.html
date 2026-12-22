@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101e21" />
+    <title>Kỳ Trận • Cờ tướng 3D</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2" />
+    <link rel="preload" href="./brush.ttf" as="font" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DNCo2cmF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cv9vXzWL.css">
+  </head>
+  <body>
+    <main id="game" class="at-home">
+      <canvas
+        aria-label="Bàn cờ tướng 32 quân. Đỏ đi trước. Chọn quân rồi chạm điểm sáng để đi."
+      ></canvas>
+      <div class="shade"></div>
+      <section id="home" aria-labelledby="homeTitle" inert>
+        <div class="home-tools">
+          <label class="language-picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            <select id="homeLanguage" aria-label="Ngôn ngữ" title="Ngôn ngữ"></select>
+          </label>
+          <button class="round" id="homeSound" aria-label="Âm thanh" title="Âm thanh" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button class="round" id="homeHelp" aria-label="Cách chơi" title="Cách chơi">
+            <svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6.1 3.4C12 12.6 12 13 12 15M12 19h.01" stroke-width="2.3"/></svg>
+          </button>
+        </div>
+        <div class="lobby">
+          <h1 id="homeTitle">Kỳ Trận<img src="./icon.svg?v=2" alt="" /></h1>
+          <div class="subtitle">Cờ tướng 3D</div>
+          <div class="modes">
+            <button id="homeBot">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 28c1-5 5-7 7-10l-7 2-3-4 7-8 1-5 5 4c9 2 12 12 8 21M19 7c5 5 6 10 4 14m-9-9h.6M8 28h21l2 4H6z"/></svg>
+              <span>Đấu với máy</span>
+            </button>
+            <button id="homeLocal">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 24 27 5l5-1-1 5L13 27M6 21l10 10m-5-5-6 6m-1-2 3 3M15 17 5 9 4 4l5 1 9 9m4 4 6 6-4 4-6-6m3 9 10-10m-5 5 6 6m-3 0 3-3"/></svg>
+              <span>1v1 Offline</span>
+            </button>
+            <button id="homeOnline">
+              <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14"/><path d="M4 18h28M18 4c-9 7-9 21 0 28 9-7 9-21 0-28ZM7 10q11 5 22 0M7 26q11-5 22 0"/></svg>
+              <span>Tạo phòng 1v1 Online</span>
+            </button>
+          </div>
+          <div class="library">
+            <button id="oldRooms"><svg viewBox="0 0 24 24"><path d="M10 6V3h10v18H10v-3M3 12h12m-4-4 4 4-4 4"/></svg>Phòng cũ</button>
+            <button id="history"><svg viewBox="0 0 24 24"><path d="M3.5 10A9 9 0 1 1 5 18M3 5v6h6M12 7v6l4 2"/></svg>Lịch sử đấu</button>
+          </div>
+        </div>
+      </section>
+      <div id="loading" role="status">Đang dàn trận…</div>
+      <div id="hover" hidden></div>
+      <header>
+        <div class="title">
+          <button class="round" id="menuButton" aria-haspopup="dialog" aria-controls="pauseMenu" aria-label="Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span>
+          </button>
+          <div class="match-info">
+            <div id="moveCount" aria-live="polite">Nước <b>0</b></div>
+            <button
+              class="round"
+              id="invite"
+              aria-controls="room"
+              aria-haspopup="dialog"
+              title="Mời đấu online 1v1"
+              aria-label="Mời đấu online 1v1"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.6" />
+                <path d="M2 20v-1a7 6 0 0 1 14 0v1M19 7v6m-3-3h6" />
+              </svg>
+              <span>Mời đấu</span><b>1v1</b>
+            </button>
+          </div>
+        </div>
+        <nav id="tools" aria-label="Tùy chỉnh bàn cờ">
+          <button id="lettering" aria-pressed="true" aria-keyshortcuts="H" aria-label="Hiện quân cờ tròn">
+            <span class="piece-icon" aria-hidden="true">帥</span>
+            <span class="caption">Quân cờ</span>
+          </button>
+          <button id="cinematic" aria-pressed="true" aria-keyshortcuts="C" aria-label="Quay gần khi ăn quân">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="m15 10 7-4v12l-7-4"/></svg>
+            <span class="caption">Quay gần</span>
+          </button>
+          <button id="quick" aria-pressed="false" aria-keyshortcuts="D" aria-label="Đi nhanh 3×">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 8 7-8 7V5Zm10 0 8 7-8 7V5Z"/></svg>
+            <span class="caption">Đi nhanh</span>
+          </button>
+          <button id="speed" aria-keyshortcuts="T" title="Đổi tốc độ chuyển động (T)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6"/><circle cx="12" cy="14" r="1.6"/></svg>
+            <span>1×</span>
+          </button>
+          <button id="camera" aria-keyshortcuts="V">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="on" d="m12 2 10 6-10 6L2 8zM2 13l10 6 10-6M2 17l10 6 10-6"/>
+              <path class="off" d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/>
+            </svg>
+            <span class="caption">Góc nhìn</span>
+          </button>
+          <button id="flip" aria-label="Đảo chiều bàn cờ" aria-keyshortcuts="B" title="Đảo chiều bàn cờ (B)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 0 1 14.5-3.3L21 10m0-6v6h-6M20 14a8.3 8.3 0 0 1-14.5 3.3L3 14m0 6v-6h6"/></svg>
+            <span class="mobile-caption" aria-hidden="true">Đảo bàn</span>
+          </button>
+          <button id="sound" aria-label="Âm thanh" aria-pressed="true" aria-keyshortcuts="M" title="Tắt âm thanh (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button id="wide" aria-label="Toàn màn hình" aria-pressed="false" aria-keyshortcuts="F" title="Toàn màn hình (F)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="off" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+          </button>
+          <button id="help" aria-label="Hướng dẫn" title="Hướng dẫn (?)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 8a4.25 4.25 0 1 1 6.3 3.5C12.6 12.4 12 13 12 15m0 4h.01" stroke-width="2.4"/></svg>
+          </button>
+        </nav>
+      </header>
+      <div id="checkAlert" role="alert" hidden>
+        <strong>Chiếu tướng</strong><span></span>
+      </div>
+      <div id="victory" hidden role="status">
+        <i aria-hidden="true">勝</i>
+        <div><strong></strong><small></small></div>
+        <button id="watch" hidden><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg>Xem lại</button>
+      </div>
+      <div id="drawNotice" hidden role="status">
+        <span id="drawMessage"></span>
+        <div id="drawReply">
+          <button id="declineDraw">Từ chối</button>
+          <button id="acceptDraw">Đồng ý</button>
+        </div>
+      </div>
+      <div id="turn">
+        <div id="turnFlag" aria-hidden="true"></div>
+        <div class="turn-info" role="status" aria-atomic="true">
+          <strong id="side">Lượt Đỏ</strong><span id="message">Chọn quân</span>
+        </div>
+        <button id="offerDraw" hidden title="Xin hòa" aria-label="Xin hòa">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8" stroke-width="2"/></svg>
+          <span>Xin hòa</span>
+        </button>
+        <button id="resign" title="Đầu hàng" aria-label="Đầu hàng" aria-haspopup="dialog" aria-controls="surrender">
+          <svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c6-5 8 4 15 0v10c-7 4-9-5-15 0" fill="currentColor"/></svg>
+          <span>Đầu hàng</span>
+        </button>
+        <button
+          id="restart"
+          aria-haspopup="dialog"
+          aria-controls="resetDialog"
+          title="Chơi lại từ đầu (R)"
+          aria-label="Chơi lại từ đầu"
+        >
+          <svg viewBox="0 0 24 24">
+            <path class="on" d="M4.4 9a8.3 8.3 0 1 1 .1 6M4 3v6h6" stroke-width="2" />
+            <path class="off" d="M2 20v-1a7 6 0 0 1 14 0v1M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m7 1a3 3 0 1 1 0 6m2 3q5 1 4 6"/>
+          </svg>
+          <span>Chơi lại</span>
+        </button>
+      </div>
+      <aside id="chat" aria-label="Trò chuyện 1v1" hidden>
+        <button id="chatToggle" aria-label="Trò chuyện" aria-controls="chatBody" aria-expanded="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4v-4q-1 0-1-2V6q0-2 2-2Z"/><path d="M7 9h10M7 13h6"/></svg>
+          <b id="unread" hidden></b>
+        </button>
+        <div id="chatPreview" role="status" aria-atomic="true"></div>
+        <div id="chatBody">
+          <div id="chatLog" role="log" aria-label="Tin nhắn" aria-relevant="additions"></div>
+          <form id="chatForm">
+            <input id="chatInput" aria-label="Nhập tin nhắn" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Nhập tin nhắn…"/>
+            <button id="chatSend" aria-label="Gửi tin nhắn" title="Gửi tin nhắn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg>
+            </button>
+          </form>
+        </div>
+      </aside>
+      <section id="replay" hidden aria-label="Xem lại ván đấu">
+        <div class="replay-info">
+          <span id="progress"></span><span id="notation"></span>
+        </div>
+        <div class="replay-controls">
+          <button id="previous" aria-label="Nước trước" title="Nước trước"><svg viewBox="0 0 24 24"><path d="M5 5v14m14 0L8 12l11-7z" fill="currentColor"/></svg></button>
+          <button id="playReplay" title="Phát"><svg viewBox="0 0 24 24"><path class="on" d="M6 4v16l13-8z" fill="currentColor"/><path class="off" d="M8 6v12M16 6v12" stroke-width="4"/></svg></button>
+          <button id="next" aria-label="Nước sau" title="Nước sau"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/></svg></button>
+          <input id="scrub" type="range" min="0" value="0" aria-label="Tua đến nước đi"/>
+          <button id="exitReplay" title="Thoát xem lại" aria-label="Thoát xem lại"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        </div>
+      </section>
+      <dialog id="archive" class="panel" aria-labelledby="archiveTitle">
+        <button class="dismiss" aria-label="Đóng lịch sử"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        <div class="onlineTitle">KỲ TRẬN</div>
+        <h2 id="archiveTitle">Lịch sử đấu</h2>
+        <div id="records"></div>
+      </dialog>
+      <dialog id="pauseMenu" class="panel" aria-labelledby="pauseTitle">
+        <button class="dismiss" aria-label="Đóng menu"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        <div id="matchMode" class="onlineTitle"></div>
+        <h2 id="pauseTitle">Menu</h2>
+        <label class="language-picker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <select id="menuLanguage" aria-label="Ngôn ngữ" title="Ngôn ngữ"></select>
+        </label>
+        <div class="menu-actions">
+          <button id="continueGame" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
+            <span>Tiếp tục</span>
+          </button>
+          <label class="scene-setting" for="daylightMode">
+            Ngày đêm
+            <select id="daylightMode">
+              <option value="auto">Tự động</option>
+              <option value="morning">Buổi sáng</option>
+              <option value="noon">Buổi trưa</option>
+              <option value="dusk">Chiều tà</option>
+              <option value="night">Ban đêm</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+          </label>
+          <label class="scene-setting" for="weatherMode">
+            Thời tiết
+            <select id="weatherMode">
+              <option value="random">Ngẫu nhiên</option>
+              <option value="clear">Trời quang</option>
+              <option value="rain">Mưa</option>
+              <option value="fog">Sương mù</option>
+              <option value="snow">Tuyết</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+          </label>
+          <div class="weather-volume">
+            <label for="weatherVolume">Âm lượng thời tiết</label>
+            <output for="weatherVolume" id="weatherPercent" aria-hidden="true">50%</output>
+            <input id="weatherVolume" type="range" min="0" max="100" value="50" />
+          </div>
+          <button id="menuRestart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="on" d="M4.4 9a8.3 8.3 0 1 1 .1 6M4 3v6h6" stroke-width="2"/>
+              <path class="off" d="M2 20v-1a7 6 0 0 1 14 0v1M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m7 1a3 3 0 1 1 0 6m2 3q5 1 4 6"/>
+            </svg>
+            <span>Bắt đầu lại</span>
+          </button>
+          <button id="mode" aria-haspopup="dialog" aria-controls="match">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"/></svg>
+            <span>Đổi chế độ</span>
+          </button>
+          <button id="menuHelp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5.5 9l3 .5m7 0 3-.5M5.5 13l3 .5m7 0 3-.5"/></svg>
+            <span>Cách chơi</span>
+          </button>
+          <button id="backHome">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-9 10 9m-18-2v12h6v-7h4v7h6V9"/></svg>
+            <span>Về trang chủ</span>
+          </button>
+        </div>
+        <p id="homeNote" role="status" hidden></p>
+      </dialog>
+      <dialog id="resetDialog" class="confirm" aria-labelledby="resetTitle" aria-describedby="resetText">
+        <h2 id="resetTitle">Bắt đầu lại?</h2>
+        <p id="resetText"></p>
+        <div>
+          <button id="cancelReset" autofocus>Hủy</button>
+          <button id="confirmReset" class="primary">Bắt đầu lại</button>
+        </div>
+      </dialog>
+      <dialog class="confirm" id="surrender" aria-labelledby="resignTitle">
+        <h2 id="resignTitle">Đầu hàng?</h2>
+        <p id="resignText"></p>
+        <div>
+          <button id="cancelResign" autofocus>Chơi tiếp</button>
+          <button id="confirmResign" class="primary">Đầu hàng</button>
+        </div>
+      </dialog>
+      <dialog id="room" aria-labelledby="roomTitle">
+        <button id="closeRoom" aria-label="Đóng">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+        </button>
+        <div class="onlineTitle">TRỰC TUYẾN · 1V1</div>
+        <h2 id="roomTitle">Mời đấu</h2>
+        <div class="seats">
+          <div><i>帅</i>Chủ phòng · Đỏ</div>
+          <span>vs</span>
+          <div><i>将</i>Đối thủ · Xanh</div>
+        </div>
+        <p id="roomStatus" role="status"></p>
+        <select id="seatList" aria-label="Chọn phòng cũ" hidden></select>
+        <div id="sharing" hidden>
+          <label for="link">Link mời đối thủ</label>
+          <input id="link" readonly spellcheck="false" />
+          <button id="copyLink" class="primary">Sao chép link</button>
+          <small id="linkHint"></small>
+        </div>
+        <button id="continueRoom" class="primary" hidden>Tiếp tục trận đấu</button>
+        <button id="retryJoin" class="primary" hidden>Thử vào lại phòng</button>
+        <button id="createRoom" class="primary">Tạo phòng 1v1</button>
+        <button id="rematch" class="primary" hidden>Đấu lại</button>
+        <button id="leaveRoom" hidden>Rời phòng</button>
+      </dialog>
+      <dialog id="match" aria-labelledby="matchTitle">
+        <form id="settings">
+          <button type="button" id="cancelMatch" aria-label="Đóng">
+            <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+          </button>
+          <h2 id="matchTitle">Ván mới</h2>
+          <fieldset>
+            <legend>Chế độ chơi</legend>
+            <div>
+              <label
+                ><input type="radio" name="mode" value="bot" checked />Đấu
+                máy</label
+              >
+              <label
+                ><input type="radio" name="mode" value="local" />Hai
+                người</label
+              >
+            </div>
+          </fieldset>
+          <div id="botOptions">
+            <fieldset>
+              <legend>Phe của bạn</legend>
+              <div>
+                <label
+                  ><input type="radio" name="side" value="red" checked />
+                  <span class="team red"></span>Đỏ · Đi trước</label
+                >
+                <label
+                  ><input type="radio" name="side" value="blue" />
+                  <span class="team blue"></span>Xanh · Đi sau</label
+                >
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Độ khó</legend>
+              <div>
+                <label
+                  ><input type="radio" name="level" value="easy" />Dễ</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="level"
+                    value="medium"
+                    checked
+                  />Vừa</label
+                >
+                <label
+                  ><input type="radio" name="level" value="hard" />Khó</label
+                >
+              </div>
+            </fieldset>
+          </div>
+          <p>Bắt đầu ván mới sẽ thay thế ván hiện tại.</p>
+          <button id="startMatch" type="submit">Bắt đầu ván mới</button>
+        </form>
+      </dialog>
+      <dialog id="instructions" aria-labelledby="guide">
+        <button id="close" aria-label="Đóng">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+        </button>
+        <h2 id="guide">Cách chơi</h2>
+        <p>
+          Ở trang chủ, chọn đấu với máy, 1v1 Offline trên cùng thiết bị hoặc tạo
+          phòng Online và gửi link riêng cho bạn bè. Giữ tab mở để hai máy
+          kết nối qua WebRTC. Đỏ đi
+          trước. Chọn quân để xem các điểm có thể đến. Vòng cam đánh dấu quân có
+          thể ăn. Chạm đích hoặc kéo quân tới đó.
+        </p>
+        <p>
+          Mỗi lần một bên đi quân tính là một nước. Vào Menu để chỉnh Ngày đêm
+          và Thời tiết riêng cho máy của bạn. Ở chế độ Tự động, một chu kỳ ngày
+          đêm kéo dài 24 nước. Thời tiết Ngẫu nhiên thay đổi sau mỗi 3–5 nước.
+          Kéo Âm lượng thời tiết về 0% để tắt tiếng mưa, gió và sấm mà vẫn
+          nghe tiếng giao chiến.
+          Khi ván kết thúc, chọn
+          Xem lại để phát từng nước hoặc tua đến thế cờ bất kỳ. Mở Menu để
+          về trang chủ, xem Lịch sử đấu hoặc trở lại Phòng cũ trong 15 phút.
+        </p>
+        <p>
+          Dùng hàng nút trên cùng để bật tắt quân cờ, quay gần và đi nhanh.
+          Nhấn nút tốc độ để đổi giữa 1×, 0,5× và 1,5×. Nút bên cạnh chuyển
+          góc nhìn giữa chiến trường và từ trên cao.
+        </p>
+        <p>
+          Lá cờ ở góc dưới trái cho biết bên đến lượt. Khi đấu 1v1, mở
+          Trò chuyện ở góc dưới phải và nhấn Enter để gửi tin.
+        </p>
+        <dl>
+          <dt>Chọn chế độ chơi và độ khó</dt>
+          <dd>N</dd>
+          <dt>Xác nhận chơi lại hoặc mở phòng 1v1</dt>
+          <dd>R</dd>
+          <dt>Đổi góc nhìn</dt>
+          <dd>V</dd>
+          <dt>Đảo chiều bàn cờ</dt>
+          <dd>B</dd>
+          <dt>Hiện hoặc ẩn quân cờ tròn</dt>
+          <dd>H</dd>
+          <dt>Quay gần khi ăn quân</dt>
+          <dd>C</dd>
+          <dt>Đi nhanh 3×, giữ nhịp giao chiến</dt>
+          <dd>D</dd>
+          <dt>Đổi tốc độ chuyển động</dt>
+          <dd>T</dd>
+          <dt>Bật hoặc tắt âm thanh</dt>
+          <dd>M</dd>
+        </dl>
+        <p>
+          Vòng đỏ và tiếng trống báo Tướng bị chiếu. Khi chơi trên cùng máy, bạn
+          có thể chọn trước một nước trong lúc giao chiến. Nhấn Esc để hủy. Kéo
+          vùng trống hoặc dùng phím mũi tên để xoay. Cuộn, chụm hai ngón hoặc
+          nhấn + / − để thu phóng.
+        </p>
+        <button id="return">Trở lại trận</button>
+      </dialog>
+    </main>
+  </body>
+</html>
