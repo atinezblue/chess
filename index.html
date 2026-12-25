@@ -12,8 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg?v=2" />
     <link rel="preload" href="./seals.ttf" as="font" crossorigin />
     <link rel="preload" href="./brush.ttf" as="font" crossorigin />
-    <script type="module" crossorigin src="./assets/index-BkQiGOa6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-5MGEEDJq.css">
+    <script type="module" crossorigin src="./assets/index-DJz1iEtp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DeHwXaNE.css">
   </head>
   <body>
     <main id="game" class="at-home">
@@ -37,6 +37,18 @@
         <div class="lobby">
           <h1 id="homeTitle">Kỳ Trận<img src="./icon.svg?v=2" alt="" /></h1>
           <div class="subtitle">Cờ tướng 3D</div>
+          <div id="homePieceMode" role="radiogroup" aria-label="Kiểu quân">
+            <label>
+              <input type="radio" name="homePieceMode" value="soldiers" checked />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a8 8 0 0 0-6 8l-2 2h20l-2-2a8 8 0 0 0-6-8M10 11V4l2-2 2 2v7M5 15l-2 5 5 1 1-6m6 0 1 6 5-1-2-5M4 12h16"/></svg>
+              Quân lính
+            </label>
+            <label>
+              <input type="radio" name="homePieceMode" value="classic" />
+              <span class="piece-icon" aria-hidden="true">帥</span>
+              Quân cờ 3D
+            </label>
+          </div>
           <div class="modes">
             <button id="homeBot">
               <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 28c1-5 5-7 7-10l-7 2-3-4 7-8 1-5 5 4c9 2 12 12 8 21M19 7c5 5 6 10 4 14m-9-9h.6M8 28h21l2 4H6z"/></svg>
@@ -219,6 +231,14 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>
             <span>Tiếp tục</span>
           </button>
+          <label class="scene-setting" for="pieceMode">
+            Kiểu quân
+            <select id="pieceMode" aria-keyshortcuts="Q">
+              <option value="soldiers">Quân lính</option>
+              <option value="classic">Quân cờ 3D</option>
+            </select>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+          </label>
           <label class="scene-setting" for="daylightMode">
             Ngày đêm
             <select id="daylightMode">
@@ -392,7 +412,8 @@
           Xem lại để phát từng nước hoặc tua đến thế cờ bất kỳ. Mở Menu để
           về trang chủ, xem Lịch sử đấu hoặc trở lại Phòng cũ trong 15 phút.
         </p>
-        <p>
+        <p>Vào Menu → Kiểu quân → Quân cờ 3D để chơi với quân tròn lớn, không có cảnh giao chiến.</p>
+        <p class="soldiers-only">
           Dùng hàng nút trên cùng để bật tắt quân cờ, quay gần và đi nhanh.
           Nhấn nút tốc độ để đổi giữa 1×, 0,5× và 1,5×. Nút bên cạnh chuyển
           góc nhìn giữa chiến trường và từ trên cao.
@@ -410,14 +431,16 @@
           <dd>V</dd>
           <dt>Đảo chiều bàn cờ</dt>
           <dd>B</dd>
-          <dt>Hiện hoặc ẩn quân cờ tròn</dt>
-          <dd>H</dd>
-          <dt>Quay gần khi ăn quân</dt>
-          <dd>C</dd>
-          <dt>Đi nhanh 3×, giữ nhịp giao chiến</dt>
-          <dd>D</dd>
-          <dt>Đổi tốc độ chuyển động</dt>
-          <dd>T</dd>
+          <dt>Đổi giữa quân lính và quân cờ 3D</dt>
+          <dd>Q</dd>
+          <dt class="soldiers-only">Hiện hoặc ẩn quân cờ tròn</dt>
+          <dd class="soldiers-only">H</dd>
+          <dt class="soldiers-only">Quay gần khi ăn quân</dt>
+          <dd class="soldiers-only">C</dd>
+          <dt class="soldiers-only">Đi nhanh 3×, giữ nhịp giao chiến</dt>
+          <dd class="soldiers-only">D</dd>
+          <dt class="soldiers-only">Đổi tốc độ chuyển động</dt>
+          <dd class="soldiers-only">T</dd>
           <dt>Bật hoặc tắt âm thanh</dt>
           <dd>M</dd>
         </dl>
